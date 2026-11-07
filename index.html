@@ -114,7 +114,7 @@ th{color:var(--mut);font-weight:600;font-size:12px}
     <div class="row">
       <div id="wP">
         <label for="fP">Quem gastou / Responsável</label>
-        <select id="fP"><option>Gustavo</option><option>Iris</option><option>Andreia</option><option>Matheus</option></select>
+        <select id="fP"><option>Iris</option><option>Gustavo</option><option>Andreia</option><option>Matheus</option></select>
       </div>
       <div id="wOrigem" class="hide">
         <label for="fOrigem">Sai de onde?</label>
@@ -230,8 +230,8 @@ th{color:var(--mut);font-weight:600;font-size:12px}
         <label for="fCredor">Para quem eu devo? (Nome da Pessoa)</label>
         <input id="fCredor" list="listaCredores" placeholder="Ex.: Gustavo / Banco / Fulano">
         <datalist id="listaCredores">
-          <option value="Gustavo"></option>
           <option value="Iris"></option>
+          <option value="Gustavo"></option>
           <option value="Andreia"></option>
           <option value="Matheus"></option>
         </datalist>
@@ -277,7 +277,7 @@ var firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 var db = firebase.database();
 
-var PES=['Gustavo','Iris','Andreia','Matheus'];
+var PES=['Iris','Gustavo','Andreia','Matheus'];
 var MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 var CARD={Nubank:{c:'#820ad1',d:5,p:'salário'},'Itaú':{c:'#ec7000',d:5,p:'salário'},Santander:{c:'#cc0000',d:20,p:'vale'}};
 var filtroGastoAtual = null;
@@ -768,11 +768,11 @@ function dash(){
     if(!a) return;
     if(e.t === 'cartao') {
       tot[e.c] = (tot[e.c] || 0) + a;
-      if(e.c === 'Santander') { if(e.p === 'Gustavo') valeGasto += a; } 
-      else if(e.p === 'Gustavo') { salGasto += a; }
+      if(e.c === 'Santander') { if(e.p === 'Iris') valeGasto += a; } 
+      else if(e.p === 'Iris') { salGasto += a; }
     } else if(e.t === 'fixa' || e.t === 'pessoal') {
       if(e.t === 'fixa') tot.fixa += a; else tot.pessoal += a;
-      if(e.p === 'Gustavo') {
+      if(e.p === 'Iris') {
         if(e.origem === 'vale') valeGasto += a; else salGasto += a;
       }
     }
